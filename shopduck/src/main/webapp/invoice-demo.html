@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Xuất Hóa Đơn Ra Ảnh - ShopDuck Luxury</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/invoice-export.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .demo-bar {
+            background: #1e293b;
+            padding: 16px 24px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .demo-bar h3 {
+            margin: 0 20px 0 0;
+            font-size: 16px;
+            color: #f59e0b;
+        }
+        #invoiceContainer {
+            margin-bottom: 50px;
+        }
+    </style>
+</head>
+<body data-context-path="">
+
+    <div class="demo-bar">
+        <h3><i class="bi bi-file-earmark-image-fill"></i> ShopDuck Invoice Generator</h3>
+        <button type="button" class="btn-inv-tool primary" id="btnTestDownload">
+            <i class="bi bi-download"></i> Tải ảnh PNG (HD)
+        </button>
+        <button type="button" class="btn-inv-tool secondary" id="btnTestCopy">
+            <i class="bi bi-clipboard2-check"></i> Sao chép ảnh
+        </button>
+        <button type="button" class="btn-inv-tool secondary" id="btnTestModal">
+            <i class="bi bi-eye"></i> Mở Modal xem trước
+        </button>
+    </div>
+
+    <div id="invoiceContainer"></div>
+
+    <script src="js/html2canvas.min.js"></script>
+    <script src="js/invoice-export.js"></script>
+    <script>
+        const sampleOrder = {
+            id: 108,
+            code: "#DH88992",
+            customer: "Nguyễn Văn Hưng",
+            email: "hung.nguyen@gmail.com",
+            phone: "0912 345 678",
+            address: "Số 26, Ngõ 82 Duy Tân, Phường Dịch Vọng Hậu, Quận Cầu Giấy, Hà Nội",
+            payment: "BANK",
+            date: "26/10/2026 10:45",
+            total: "1,520,000đ",
+            rawTotal: 1520000,
+            discount: "100,000đ",
+            status: "completed"
+        };
+
+        const sampleDetails = [
+            {
+                productId: 1,
+                productName: "Áo Polo Nam Slimfit Dệt Kim Cotton Cao Cấp",
+                size: "L",
+                color: "Xanh Navy",
+                quantity: 2,
+                price: 490000,
+                subtotal: 980000
+            },
+            {
+                productId: 2,
+                productName: "Quần Kaki Công Sở Co Giãn 4 Chiều Chống Nhăn",
+                size: "32",
+                color: "Be sáng",
+                quantity: 1,
+                price: 640000,
+                subtotal: 640000
+            }
+        ];
+
+        // Render preview directly on page
+        const container = document.getElementById("invoiceContainer");
+        const paper = window.ShopDuckInvoice.buildInvoiceElement(sampleOrder, sampleDetails);
+        container.appendChild(paper);
+
+        document.getElementById("btnTestDownload").onclick = function() {
+            window.ShopDuckInvoice.exportInvoiceImage(sampleOrder, sampleDetails);
+        };
+
+        document.getElementById("btnTestCopy").onclick = function() {
+            window.ShopDuckInvoice.copyInvoiceImage(sampleOrder, sampleDetails);
+        };
+
+        document.getElementById("btnTestModal").onclick = function() {
+            window.ShopDuckInvoice.openPreviewModal(sampleOrder, sampleDetails);
+        };
+    </script>
+</body>
+</html>

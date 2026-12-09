@@ -1,0 +1,40 @@
+# Maven & Java build outputs
+**/target/
+*.war
+*.ear
+*.jar
+*.class
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Embedded legacy repo & internal upgrade logs
+shopduck/src/main/webapp/BTL PHP/
+.github/modernize/
+
+# Runtime duplicate uploads (images are already stored in shopduck/src/main/webapp/images/)
+uploads/
+
+# Sensitive API keys & local session cookies
+**/openai.properties
+cookies.txt
+
+# Temporary build logs & debug scripts in workspace root
+mvn_*.log
+contact_debug.html
+check_form.py
+check_form_tags.py
+test_invalid_action.py
+test_post.py
+test_jsp_script.js
+write_botservice.ps1
+query
+start
